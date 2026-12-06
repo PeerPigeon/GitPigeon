@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pigeon-deps
@@ -18,9 +18,13 @@ concurrency:
 
 jobs:
   update:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,9 +42,11 @@ jobs:
         run: node --test --test-skip-pattern="watcher terminal opens one bounded PTY"
       - name: Commit and push
         if: steps.deps.outputs.changed == 'true'
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
           git commit -m "Pigeon dependencies: ${{ steps.deps.outputs.summary }}"
-          git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}
+          git pull --rebase "$REPO_URL" ${{ github.ref_name }} && git push "$REPO_URL" HEAD:${{ github.ref_name }}
