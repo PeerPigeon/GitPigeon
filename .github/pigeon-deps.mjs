@@ -11,8 +11,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 
 const REPOS = {
-  unsea: 'draeder/unsea',
-  freertc: 'draeder/freertc',
+  unsea: 'PeerPigeon/unsea',
+  freertc: 'PeerPigeon/freertc',
   pigeonidp: 'PeerPigeon/PigeonIdP',
   peerpigeon: 'PeerPigeon/PeerPigeon',
   pigeonfs: 'PeerPigeon/PigeonFS',
