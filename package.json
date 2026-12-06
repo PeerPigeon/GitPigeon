@@ -40,7 +40,7 @@
     "yjs": "^13.6.32"
   },
   "overrides": {
-    "freertc": "git+https://github.com/draeder/freertc.git#main"
+    "freertc": "git+https://github.com/PeerPigeon/freertc.git#main"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
